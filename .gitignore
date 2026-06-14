@@ -1,0 +1,46 @@
+# ==========================================
+# Moodle Specific Files (Sangat Krusial)
+# ==========================================
+# Mencegah bentrok konfigurasi database dan path antar anggota tim
+config.php
+
+# Mencegah folder storage ter-push jika suatu saat tidak sengaja terbuat di dalam qls
+moodledata/
+*moodledata/
+
+# ==========================================
+# OS Generated Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ==========================================
+# IDE & Editor Folders
+# ==========================================
+# Mencegah pengaturan teks editor pribadi masuk ke repository tim
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ==========================================
+# Frontend Development (Opsional)
+# ==========================================
+# Jika di masa depan tim membuat Theme kustom menggunakan tools NPM/Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# Log & Cache
+# ==========================================
+*.log
+*error_log
