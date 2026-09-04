@@ -3,3 +3,8 @@
 **.js.map -diff
 **-min.js -diff
 **.min.js -diff
+
+# Force LF for scripts that run inside Linux containers, regardless of the
+# checking-out platform's core.autocrlf (a CRLF shebang breaks bash in Docker).
+*.sh text eol=lf
+docker/* text eol=lf
