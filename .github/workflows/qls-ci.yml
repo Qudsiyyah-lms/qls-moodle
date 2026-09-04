@@ -54,7 +54,7 @@ jobs:
     name: Build image & smoke test the stack
     runs-on: ubuntu-latest
     needs: lint
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -68,7 +68,23 @@ jobs:
         run: docker compose up -d
 
       - name: Wait for Moodle to respond
-        run: timeout 180 bash -c 'until curl -sf http://localhost:8080/ -o /dev/null; do sleep 5; done'
+        # Shared CI runners are slower than a local machine, and the Moodle
+        # CLI installer (first boot only) can take several minutes here.
+        run: |
+          for i in $(seq 1 96); do
+            if curl -sf http://localhost:8080/ -o /dev/null; then
+              echo "Moodle responded after $((i * 5))s"
+              exit 0
+            fi
+            if [ $((i % 6)) -eq 0 ]; then
+              echo "Still waiting after $((i * 5))s..."
+              docker compose logs --tail=10 moodle
+            fi
+            sleep 5
+          done
+          echo "Moodle did not respond within $((96 * 5))s"
+          docker compose logs moodle
+          exit 1
 
       - name: Verify the CLI installer actually ran
         run: docker compose logs moodle | grep -q 'Moodle already installed\|Success' || (docker compose logs moodle && exit 1)
