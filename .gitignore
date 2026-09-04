@@ -9,6 +9,12 @@ moodledata/
 *moodledata/
 
 # ==========================================
+# Docker
+# ==========================================
+# Berisi secret asli (password DB, admin) — hanya .env.example yang di-commit
+.env
+
+# ==========================================
 # OS Generated Files
 # ==========================================
 .DS_Store
